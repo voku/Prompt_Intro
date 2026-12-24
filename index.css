@@ -91,7 +91,8 @@ h1, h2, h3, .display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
 @keyframes pixelPulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
 .pixel-pulse { animation: pixelPulse 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  /* No transition at all: even .01ms would animate `zoom`, and useFitToBox would then measure the old size and shrink the text to its minimum. */
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
 }
 
 /* ── Visual-slide motion ─────────────────────────────────────────────── */
