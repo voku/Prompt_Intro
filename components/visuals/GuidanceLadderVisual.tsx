@@ -22,7 +22,7 @@ const GuidanceLadderVisual: React.FC<{ lang: Lang }> = ({ lang }) => {
           return (
             <div
               key={name}
-              className={`anim-rise relative flex flex-1 flex-col justify-between border-2 bg-gradient-to-b p-4 ${step.tone} ${i === 3 ? 'shadow-[0_0_40px_-6px_rgba(217,70,239,.6)]' : ''}`}
+              className={`anim-rise relative flex flex-1 flex-col justify-between border-2 bg-linear-to-b p-4 ${step.tone} ${i === 3 ? 'shadow-[0_0_40px_-6px_rgba(217,70,239,.6)]' : ''}`}
               style={{ height: 150 + i * 70, animationDelay: `${0.15 + i * 0.18}s` }}
             >
               <div className="flex items-center justify-between">
@@ -39,7 +39,7 @@ const GuidanceLadderVisual: React.FC<{ lang: Lang }> = ({ lang }) => {
       </div>
       <div className="mt-4 flex items-center justify-between gap-4 border-t border-slate-700 pt-3">
         <Label className="text-slate-400">{de ? 'Wenig hängt dran' : 'Little at stake'}</Label>
-        <div className="h-[2px] flex-1 bg-gradient-to-r from-slate-600 via-violet-500 to-fuchsia-400" />
+        <div className="h-[2px] flex-1 bg-linear-to-r from-slate-600 via-violet-500 to-fuchsia-400" />
         <div className="flex items-center gap-1 text-fuchsia-300"><Label className="text-fuchsia-300">{de ? 'Ergebnis muss halten' : 'Result must hold'}</Label><ArrowUpRight size={16} /></div>
       </div>
     </div>

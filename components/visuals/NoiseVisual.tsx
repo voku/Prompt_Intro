@@ -37,7 +37,7 @@ const Answer: React.FC<{ model: string; text: string; active: boolean; tone: str
   return (
     <div className={`border-l-4 bg-slate-950/80 px-4 py-3 transition-opacity duration-500 ${tone} ${active ? 'opacity-100' : 'opacity-0'}`}>
       <div className="flex items-center gap-2"><Bot size={16} className="text-slate-400" /><Label className="text-slate-300">{model}</Label></div>
-      <div className={`mt-2 min-h-[1.75rem] text-lg font-bold leading-snug text-white ${active && typed.length < text.length ? 'caret' : ''}`}>{typed}</div>
+      <div className={`mt-2 min-h-7 text-lg font-bold leading-snug text-white ${active && typed.length < text.length ? 'caret' : ''}`}>{typed}</div>
     </div>
   );
 };

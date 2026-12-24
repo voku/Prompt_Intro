@@ -32,11 +32,11 @@ const FactCard: React.FC<{ tone: Tone; icon: React.ReactNode; title: string; tex
 
 /** GIF card with a legible caption: image on top, dark gradient + text below. */
 const GifCard: React.FC<{ src: string; alt: string; tone: Tone; tag: string; title: string; sub?: string; big?: boolean; className?: string }> = ({ src, alt, tone, tag, title, sub, big, className = '' }) => (
-  <div className={`group relative isolate min-h-[260px] overflow-hidden border bg-gradient-to-br from-indigo-950 to-black ${TONES[tone].box} ${className}`}>
+  <div className={`group relative isolate min-h-[260px] overflow-hidden border bg-linear-to-br from-indigo-950 to-black ${TONES[tone].box} ${className}`}>
     <img src={src} alt={alt} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105" />
-    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#050816] via-[#050816]/55 to-transparent" />
+    <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#050816] via-[#050816]/55 to-transparent" />
     <div className="flex h-full min-h-[inherit] flex-col justify-end p-5 md:p-6">
-      <span className={`pixel-font mb-3 w-fit border px-2 py-1 backdrop-blur ${TONES[tone].badge}`}>{tag}</span>
+      <span className={`pixel-font mb-3 w-fit border px-2 py-1 backdrop-blur-sm ${TONES[tone].badge}`}>{tag}</span>
       <div className={`font-bold leading-[1.05] tracking-tight text-white ${big ? 'text-3xl md:text-4xl' : 'text-2xl md:text-3xl'}`}>{title}</div>
       {sub && <div className="mt-2 text-sm text-slate-300">{sub}</div>}
     </div>

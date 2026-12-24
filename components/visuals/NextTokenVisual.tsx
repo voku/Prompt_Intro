@@ -17,7 +17,7 @@ const Step: React.FC<{ prompt: string; candidates: Candidate[]; tail: string; st
       <div className="text-xl font-bold leading-snug text-white md:text-2xl">
         {prompt}{' '}
         {step >= 2 ? (
-          <span className={`anim-pop inline-block rounded px-1 ${tone === 'emerald' ? 'bg-emerald-500/20 text-emerald-200' : 'bg-rose-500/20 text-rose-200'}`}>{win.word}</span>
+          <span className={`anim-pop inline-block rounded-sm px-1 ${tone === 'emerald' ? 'bg-emerald-500/20 text-emerald-200' : 'bg-rose-500/20 text-rose-200'}`}>{win.word}</span>
         ) : (
           <span className="caret text-slate-500">…</span>
         )}

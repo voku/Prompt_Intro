@@ -40,7 +40,7 @@ const BugQuotaVisual: React.FC<{ lang: Lang }> = ({ lang }) => {
           <div className="mt-2 font-mono text-base text-white">{de ? '„Nenn mir die 3 größten Risiken.“' : '“Give me the 3 biggest risks.”'}</div>
           <div className="mt-4 space-y-2">
             {quota.map((item, i) => (
-              <div key={item.text} className={`flex min-h-[3rem] items-center gap-3 border-2 border-dashed px-3 py-2 transition-all duration-500 ${step > i ? (item.real ? 'border-solid border-amber-500 bg-amber-950/40' : 'border-solid border-slate-500 bg-slate-800/60') : 'border-slate-700'}`}>
+              <div key={item.text} className={`flex min-h-12 items-center gap-3 border-2 border-dashed px-3 py-2 transition-all duration-500 ${step > i ? (item.real ? 'border-solid border-amber-500 bg-amber-950/40' : 'border-solid border-slate-500 bg-slate-800/60') : 'border-slate-700'}`}>
                 <span className="pixel-font text-amber-300">{i + 1}</span>
                 {step > i && (
                   <span className={`anim-pop flex-1 text-sm font-semibold ${item.real ? 'text-white' : 'italic text-slate-400'}`}>{item.text}</span>
@@ -59,7 +59,7 @@ const BugQuotaVisual: React.FC<{ lang: Lang }> = ({ lang }) => {
           <div className="mt-2 font-mono text-base text-white">{de ? '„Versuch den Plan 3× zu widerlegen.“' : '“Try to disprove the plan 3 times.”'}</div>
           <div className="mt-4 space-y-2">
             {attempts.map((a, i) => (
-              <div key={a.hyp} className={`grid min-h-[3rem] grid-cols-[1fr_auto] items-center gap-3 border px-3 py-2 transition-all duration-500 ${step > i + 1 ? 'opacity-100' : 'opacity-0'} ${a.found ? 'border-amber-500 bg-amber-950/30' : 'border-emerald-700 bg-emerald-950/30'}`}>
+              <div key={a.hyp} className={`grid min-h-12 grid-cols-[1fr_auto] items-center gap-3 border px-3 py-2 transition-all duration-500 ${step > i + 1 ? 'opacity-100' : 'opacity-0'} ${a.found ? 'border-amber-500 bg-amber-950/30' : 'border-emerald-700 bg-emerald-950/30'}`}>
                 <div>
                   <div className="text-sm font-semibold text-white">{a.hyp}</div>
                   <div className="text-xs text-slate-400">{a.result}</div>

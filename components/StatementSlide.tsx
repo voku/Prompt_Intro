@@ -51,13 +51,13 @@ const StatementSlide: React.FC<StatementSlideProps> = ({ icon, kicker, statement
         </div>
         <div className="flex items-start gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fuchsia-800 text-fuchsia-100"><Bot size={18} /></div>
-          <div className={`min-h-[6rem] rounded-2xl rounded-tl-sm border border-fuchsia-600/60 bg-fuchsia-950/40 px-4 py-3 text-lg text-white ${step >= 1 && !done ? 'caret' : ''}`}>{typed}</div>
+          <div className={`min-h-24 rounded-2xl rounded-tl-sm border border-fuchsia-600/60 bg-fuchsia-950/40 px-4 py-3 text-lg text-white ${step >= 1 && !done ? 'caret' : ''}`}>{typed}</div>
         </div>
 
         <div className={`grid gap-3 transition-opacity duration-700 ${done ? 'opacity-100' : 'opacity-0'}`}>
           <div>
             <div className="mb-1 flex justify-between"><Label className="text-fuchsia-300">{de ? 'Wie sicher es klingt' : 'How sure it sounds'}</Label><span className="font-mono text-sm text-fuchsia-200">100%</span></div>
-            <div className="h-4 bg-slate-800">{done && <div className="bar-grow h-full w-full bg-gradient-to-r from-fuchsia-500 to-pink-400" />}</div>
+            <div className="h-4 bg-slate-800">{done && <div className="bar-grow h-full w-full bg-linear-to-r from-fuchsia-500 to-pink-400" />}</div>
           </div>
           <div>
             <div className="mb-1 flex justify-between"><Label className="text-amber-300">{de ? 'Was belegt ist' : 'What is proven'}</Label><span className="font-mono text-sm text-amber-200">0%</span></div>

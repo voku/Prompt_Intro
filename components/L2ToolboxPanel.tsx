@@ -71,9 +71,9 @@ const L2ToolboxPanel: React.FC<L2ToolboxPanelProps> = ({ lang }) => {
               type="button"
               onClick={() => selectTool(tool.id)}
               aria-pressed={active}
-              className={`retro-button relative flex items-start gap-4 overflow-hidden px-4 py-3 text-left ${active ? 'border-cyan-300/70 bg-gradient-to-br from-cyan-950/70 to-indigo-950/60 shadow-[0_0_30px_-6px_rgba(34,211,238,.45)]' : 'bg-slate-950/80 opacity-80 hover:opacity-100 hover:border-fuchsia-400/70'}`}
+              className={`retro-button relative flex items-start gap-4 overflow-hidden px-4 py-3 text-left ${active ? 'border-cyan-300/70 bg-linear-to-br from-cyan-950/70 to-indigo-950/60 shadow-[0_0_30px_-6px_rgba(34,211,238,.45)]' : 'bg-slate-950/80 opacity-80 hover:opacity-100 hover:border-fuchsia-400/70'}`}
             >
-              {active && <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-fuchsia-400 to-cyan-300" />}
+              {active && <span className="absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-fuchsia-400 to-cyan-300" />}
               <span className={`flex h-12 w-12 shrink-0 items-center justify-center border ${active ? 'border-cyan-300/60 bg-cyan-900/40 text-cyan-300' : 'border-slate-700 bg-slate-900 text-slate-500'}`}><Icon size={24} /></span>
               <span className="min-w-0">
                 <Label className={active ? 'text-cyan-300' : 'text-fuchsia-300'}>{toolText.category}</Label>
@@ -94,7 +94,7 @@ const L2ToolboxPanel: React.FC<L2ToolboxPanelProps> = ({ lang }) => {
         </div>
 
         <div className="grid gap-2 lg:grid-cols-[1fr_auto_1fr_auto_1.4fr] lg:items-stretch">
-          <div className="border border-fuchsia-500/50 bg-gradient-to-b from-fuchsia-950/35 to-fuchsia-950/10 p-4">
+          <div className="border border-fuchsia-500/50 bg-linear-to-b from-fuchsia-950/35 to-fuchsia-950/10 p-4">
             <div className="flex items-center gap-3">{stepBadge('01', 'border-fuchsia-400/60 bg-fuchsia-900/40 text-fuchsia-200')}<Label className="text-fuchsia-300">{de ? 'VORLAGE · BLEIBT GLEICH' : 'TEMPLATE · REUSABLE'}</Label></div>
             <ul className="mt-3 space-y-2 text-base text-slate-200">
               {text.recipe.map((line, index) => (
@@ -105,7 +105,7 @@ const L2ToolboxPanel: React.FC<L2ToolboxPanelProps> = ({ lang }) => {
 
           {connector('+')}
 
-          <div className="border border-amber-500/50 bg-gradient-to-b from-amber-950/35 to-amber-950/10 p-4">
+          <div className="border border-amber-500/50 bg-linear-to-b from-amber-950/35 to-amber-950/10 p-4">
             <div className="flex items-center gap-3">{stepBadge('02', 'border-amber-400/60 bg-amber-900/40 text-amber-200')}<Label className="text-amber-300">{de ? 'HEUTIGER FALL' : 'TODAY’S CASE'}</Label></div>
             <ul className="mt-3 space-y-1.5">
               {text.caseFacts.map((fact, index) => (
@@ -116,7 +116,7 @@ const L2ToolboxPanel: React.FC<L2ToolboxPanelProps> = ({ lang }) => {
 
           {connector(<ArrowRight size={22} className="pixel-pulse text-emerald-300" />, arrowStart)}
 
-          <div className="border border-emerald-400/60 bg-gradient-to-b from-emerald-950/40 to-emerald-950/10 p-4 shadow-[0_0_34px_-10px_rgba(52,211,153,.5)]">
+          <div className="border border-emerald-400/60 bg-linear-to-b from-emerald-950/40 to-emerald-950/10 p-4 shadow-[0_0_34px_-10px_rgba(52,211,153,.5)]">
             <div className="flex items-center gap-3">{stepBadge('03', 'border-emerald-400/60 bg-emerald-900/40 text-emerald-200')}<Label className="text-emerald-300">{de ? 'ARBEITSAUFTRAG · NUR FÜR HEUTE' : 'WORK ORDER · JUST FOR TODAY'}</Label></div>
             <dl className="mt-3 space-y-2 text-base">
               {text.workOrder.map(({ label, text: value }, index) => (

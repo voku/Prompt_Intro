@@ -156,7 +156,7 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
           return (
             <div
               key={index}
-              className={`relative flex items-center gap-4 border px-5 py-4 ${revealStep > index ? 'animate-slideUp' : 'invisible'} ${isLast ? 'border-fuchsia-400/60 bg-gradient-to-br from-fuchsia-950/60 to-indigo-950/60 shadow-[0_0_30px_-6px_rgba(217,70,239,.45)]' : 'border-indigo-500/30 bg-slate-950/60'}`}
+              className={`relative flex items-center gap-4 border px-5 py-4 ${revealStep > index ? 'animate-slideUp' : 'invisible'} ${isLast ? 'border-fuchsia-400/60 bg-linear-to-br from-fuchsia-950/60 to-indigo-950/60 shadow-[0_0_30px_-6px_rgba(217,70,239,.45)]' : 'border-indigo-500/30 bg-slate-950/60'}`}
             >
               <span className={`pixel-font mt-1 ${isLast ? 'text-fuchsia-300' : 'text-amber-300'}`}>{String(index + 1).padStart(2, '0')}</span>
               <p className={`text-base leading-snug md:text-lg ${isLast ? 'font-semibold text-white' : 'font-medium text-slate-200'}`}>{point}</p>
@@ -188,7 +188,7 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
               <h1 className="max-w-4xl text-balance text-5xl font-bold uppercase leading-[.98] tracking-[-.03em] text-white md:text-7xl xl:text-[5.5rem]">
                 Prompt <span className="text-gradient">Engineering</span> {lang === 'de' ? 'in der Praxis' : 'in practice'}
               </h1>
-              <div className="my-8 h-1 w-48 bg-gradient-to-r from-fuchsia-500 via-amber-400 to-cyan-400" />
+              <div className="my-8 h-1 w-48 bg-linear-to-r from-fuchsia-500 via-amber-400 to-cyan-400" />
               <h2 className="lead-rule max-w-3xl pl-5 text-xl font-medium leading-relaxed text-cyan-100/90 md:text-2xl">{subtitle}</h2>
               <div className={`mt-9 flex flex-wrap items-center gap-3 font-mono text-sm ${revealStep >= 1 ? 'animate-slideUp' : 'invisible'}`}>
                 <span className="border border-slate-600 bg-slate-950 px-4 py-2 text-slate-300">PROMPT</span>
@@ -209,8 +209,8 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
                 <p className="mt-2 text-sm leading-snug text-slate-400">{lang === 'de' ? 'Wie Maschinen Sprache verstehen, generieren und unterstützen.' : 'How machines understand, generate and support language.'}</p>
               </div>
               <div className={`flex justify-center text-fuchsia-400 ${revealStep >= 3 ? 'animate-slideUp' : 'invisible'}`}><ChevronsDown size={30} className="pixel-pulse" /></div>
-              <div className={`${revealStep >= 3 ? 'animate-slideUp' : 'invisible'} relative overflow-hidden border border-fuchsia-400/60 bg-gradient-to-br from-fuchsia-950/60 to-indigo-950/70 p-6 shadow-[0_0_44px_-8px_rgba(217,70,239,.5)]`}>
-                {revealStep >= 3 ? <LevelLoader lang={lang} /> : <div className="h-[5.5rem]" />}
+              <div className={`${revealStep >= 3 ? 'animate-slideUp' : 'invisible'} relative overflow-hidden border border-fuchsia-400/60 bg-linear-to-br from-fuchsia-950/60 to-indigo-950/70 p-6 shadow-[0_0_44px_-8px_rgba(217,70,239,.5)]`}>
+                {revealStep >= 3 ? <LevelLoader lang={lang} /> : <div className="h-22" />}
                 <div className="mt-4 flex items-center gap-3"><IconComponent size={26} className="shrink-0 text-cyan-300" /><div className="text-3xl font-bold leading-tight text-white">{title}</div></div>
                 <div className="mt-5 grid grid-cols-2 gap-2 font-mono text-xs">
                   <span className="border border-cyan-800 bg-cyan-950/30 px-3 py-2 text-cyan-200">{lang === 'de' ? 'ROLLE & KONTEXT' : 'ROLE & CONTEXT'}</span>
@@ -234,7 +234,7 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
         return (
           <div className="flex min-h-full flex-col animate-fadeIn">
             <div className={`flex items-center gap-5 border-b border-indigo-500/25 ${isToolbox ? "mb-4 pb-3" : "mb-6 pb-5"}`}>
-              <div className={`flex shrink-0 items-center justify-center border border-fuchsia-400/50 bg-gradient-to-br from-fuchsia-950/70 to-indigo-950 text-cyan-300 shadow-[0_0_28px_rgba(217,70,239,.28)] ${isToolbox ? "h-14 w-14" : "h-16 w-16 md:h-20 md:w-20"}`}><IconComponent size={34} strokeWidth={1.75} /></div>
+              <div className={`flex shrink-0 items-center justify-center border border-fuchsia-400/50 bg-linear-to-br from-fuchsia-950/70 to-indigo-950 text-cyan-300 shadow-[0_0_28px_rgba(217,70,239,.28)] ${isToolbox ? "h-14 w-14" : "h-16 w-16 md:h-20 md:w-20"}`}><IconComponent size={34} strokeWidth={1.75} /></div>
               <div className="min-w-0">
                 <div className="pixel-font mb-2 text-fuchsia-400">{contentLabel}</div>
                 <h2 className={`text-balance text-3xl font-bold leading-[1.05] tracking-tight text-white ${isToolbox ? "md:text-4xl" : "md:text-5xl"}`}>{title}</h2>
@@ -249,17 +249,17 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
             )}
 
             {data.visual === 'toolbox' ? (
-              <div className="flex-grow">
+              <div className="grow">
                 <div className="retro-panel bg-[#080d20]/75 p-4 md:p-5"><L2ToolboxPanel lang={lang} /></div>
                 {content && <div className="mt-3 border-l-4 border-indigo-700 bg-slate-950/55 px-4 py-2 text-sm font-medium text-slate-300">{typeof content === 'string' ? content : content.join(' ')}</div>}
               </div>
             ) : data.visual && legacyVisuals.includes(data.visual) ? (
-              <div className="flex flex-grow flex-col gap-5">
-                <div className="flex flex-grow flex-col [&>*]:flex-1">{renderVisual()}</div>
+              <div className="flex grow flex-col gap-5">
+                <div className="flex grow flex-col *:flex-1">{renderVisual()}</div>
                 {renderTakeaways()}
               </div>
             ) : data.visual && wideVisuals.includes(data.visual) ? (
-              <div className="flex flex-grow flex-col justify-center gap-5">
+              <div className="flex grow flex-col justify-center gap-5">
                 <div className="retro-panel bg-[#080d20]/75 p-5 md:p-7">
                   {renderVisual()}
                   {renderPunchline('mt-4')}
@@ -267,7 +267,7 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
                 {renderTakeaways()}
               </div>
             ) : data.visual ? (
-              <div className="grid flex-grow gap-6 lg:grid-cols-[1.6fr_.7fr] lg:items-center">
+              <div className="grid grow gap-6 lg:grid-cols-[1.6fr_.7fr] lg:items-center">
                 <div className="retro-panel bg-[#080d20]/75 p-5 md:p-7">
                   {renderVisual()}
                   {renderPunchline('mt-4')}
@@ -275,7 +275,7 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
                 <div>{renderTextBlock()}</div>
               </div>
             ) : (
-              <div className="flex-grow">{renderTextBlock()}</div>
+              <div className="grow">{renderTextBlock()}</div>
             )}
 
           </div>
@@ -288,7 +288,7 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
         return (
           <div className="flex min-h-full flex-col animate-fadeIn">
             <div className="mb-5 flex items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center border border-fuchsia-400/50 bg-gradient-to-br from-fuchsia-950/70 to-indigo-950 text-cyan-300 shadow-[0_0_24px_rgba(217,70,239,.25)]"><IconComponent size={30} /></div>
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center border border-fuchsia-400/50 bg-linear-to-br from-fuchsia-950/70 to-indigo-950 text-cyan-300 shadow-[0_0_24px_rgba(217,70,239,.25)]"><IconComponent size={30} /></div>
               <div className="min-w-0 flex-1">
                 <div className="pixel-font mb-2 uppercase text-fuchsia-400">{compareLabel}</div>
                 <h2 className="text-balance text-3xl font-bold tracking-tight text-white md:text-5xl">{title}</h2>
@@ -296,7 +296,7 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
               {data.step && <StepIndicator step={data.step} lang={lang} />}
             </div>
             {subtitle && <p className="lead-rule mb-5 pl-5 text-lg font-medium text-cyan-100/90 md:text-xl">{subtitle}</p>}
-            <div className="flex flex-grow flex-col justify-center">
+            <div className="flex grow flex-col justify-center">
               <PromptComparison
                 standard={(lang === 'de' && data.codeStandardDE ? data.codeStandardDE : data.codeStandard) ?? ''}
                 optimized={(lang === 'de' && data.codeOptimizedDE ? data.codeOptimizedDE : data.codeOptimized) ?? ''}
@@ -317,7 +317,7 @@ const SlideLayout: React.FC<SlideLayoutProps> = ({ data, isActive, revealStep = 
   };
 
   return (
-    <section className="retro-panel hud relative mx-auto h-full min-h-0 w-full overflow-hidden bg-[#0a0f22]/90 p-6 backdrop-blur-sm md:p-9 lg:px-12 lg:py-10">
+    <section className="retro-panel hud relative mx-auto h-full min-h-0 w-full overflow-hidden bg-[#0a0f22]/90 p-6 backdrop-blur-xs md:p-9 lg:px-12 lg:py-10">
       <div className="pointer-events-none absolute right-5 top-4 pixel-font text-indigo-500/70">SYS://PROMPT_INTRO</div>
       <div ref={fitRef} className="h-full overflow-hidden">{renderContent()}</div>
     </section>

@@ -12,7 +12,7 @@ const Coins: React.FC<{ odd: boolean }> = ({ odd }) => (
         <span
           key={i}
           style={delay(0.15 + i * 0.05)}
-          className={`anim-pop flex h-7 w-7 items-center justify-center rounded-full border-2 font-mono text-[10px] font-bold ${isOdd ? 'anim-glow border-amber-300 bg-amber-400 text-amber-950' : 'border-slate-400 bg-gradient-to-br from-slate-300 to-slate-500 text-slate-800'}`}
+          className={`anim-pop flex h-7 w-7 items-center justify-center rounded-full border-2 font-mono text-[10px] font-bold ${isOdd ? 'anim-glow border-amber-300 bg-amber-400 text-amber-950' : 'border-slate-400 bg-linear-to-br from-slate-300 to-slate-500 text-slate-800'}`}
         >
           {i + 1}
         </span>
@@ -33,7 +33,7 @@ const UnpuzzleVisual: React.FC<{ lang: Lang; revealed: boolean }> = ({ lang, rev
       <div className="grid gap-4 md:grid-cols-[1fr_auto_1fr] md:items-stretch">
         <Box className="flex flex-col border-indigo-600 bg-slate-950/90">
           <div className="flex items-center justify-between gap-2"><Label className="text-slate-300">{de ? 'Original · berühmt' : 'Original · famous'}</Label><Scale size={22} className="shrink-0 text-slate-400" /></div>
-          <p className="mt-3 flex-grow text-base font-semibold leading-relaxed text-white">{before}{after}</p>
+          <p className="mt-3 grow text-base font-semibold leading-relaxed text-white">{before}{after}</p>
           <Coins odd={false} />
           <div className="mt-4 flex items-center gap-2 border border-emerald-700 bg-emerald-950/25 px-3 py-2 text-emerald-200"><CheckCircle2 size={18} className="shrink-0" /><span className="font-bold">{de ? 'Bekannte Lösung: 3 Wägungen' : 'Known solution: 3 weighings'}</span></div>
         </Box>
@@ -43,7 +43,7 @@ const UnpuzzleVisual: React.FC<{ lang: Lang; revealed: boolean }> = ({ lang, rev
         </div>
         <Box className="flex flex-col border-amber-500 bg-amber-950/15">
           <div className="flex items-center justify-between gap-2"><Label className="text-amber-300">{de ? 'Unpuzzle · trivial' : 'Unpuzzle · trivial'}</Label><Sparkles size={22} className="shrink-0 text-amber-300" /></div>
-          <p className="mt-3 flex-grow text-base font-semibold leading-relaxed text-white">
+          <p className="mt-3 grow text-base font-semibold leading-relaxed text-white">
             {before}<mark className="bg-amber-400/25 px-1 text-amber-100">{twist}</mark>{after}
           </p>
           <Coins odd />

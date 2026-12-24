@@ -41,7 +41,7 @@ const TokensVisual: React.FC<{ lang: Lang }> = ({ lang }) => {
                 key={i}
                 className={`flex h-16 w-14 items-center justify-center font-mono text-4xl font-black transition-all duration-700 md:h-20 md:w-16 md:text-5xl ${
                   merged
-                    ? `bg-gradient-to-b ${GROUP_TONES[g]} text-white/90 ${startOfGroup ? 'rounded-l-md' : ''} ${endOfGroup ? 'mr-5 rounded-r-md' : ''}`
+                    ? `bg-linear-to-b ${GROUP_TONES[g]} text-white/90 ${startOfGroup ? 'rounded-l-md' : ''} ${endOfGroup ? 'mr-5 rounded-r-md' : ''}`
                     : `mr-2 rounded-md border-2 ${isR ? 'border-amber-400 bg-amber-500/25 text-amber-200 shadow-[0_0_18px_rgba(251,191,36,.45)]' : 'border-slate-600 bg-slate-900 text-white'}`
                 }`}
               >
