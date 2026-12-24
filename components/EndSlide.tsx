@@ -21,7 +21,7 @@ const EndSlide: React.FC<EndSlideProps> = ({ title, subtitle, points, lang, step
 
       <div className="grid gap-4 lg:grid-cols-3">
         {points.map((p, i) => (
-          <div key={p} className={`${step > i ? 'animate-slideUp' : 'invisible'} relative flex flex-col justify-between overflow-hidden border border-indigo-500/40 bg-gradient-to-br from-indigo-950/70 to-slate-950 p-6`}>
+          <div key={p} className={`${step > i ? 'animate-slideUp' : 'invisible'} relative flex flex-col justify-between overflow-hidden border border-indigo-500/40 bg-linear-to-br from-indigo-950/70 to-slate-950 p-6`}>
             <span aria-hidden className="display pointer-events-none absolute -right-2 -top-6 text-[8rem] font-bold leading-none text-transparent" style={{ WebkitTextStroke: '2px rgba(129,140,248,.35)' }}>{i + 1}</span>
             <span className="pixel-font text-fuchsia-300">{String(i + 1).padStart(2, '0')}</span>
             <p className="relative mt-10 text-xl font-semibold leading-snug text-white md:text-2xl">{p}</p>

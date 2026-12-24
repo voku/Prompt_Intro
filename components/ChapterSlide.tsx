@@ -50,7 +50,7 @@ const ChapterSlide: React.FC<ChapterSlideProps> = ({ chapter, icon, title, subti
           </defs>
         </svg>
         <div>
-          <div className="mb-4 flex h-16 w-16 items-center justify-center border border-cyan-300/50 bg-gradient-to-br from-cyan-950/60 to-indigo-950 text-cyan-300 shadow-[0_0_28px_rgba(34,211,238,.3)]"><Icon size={32} /></div>
+          <div className="mb-4 flex h-16 w-16 items-center justify-center border border-cyan-300/50 bg-linear-to-br from-cyan-950/60 to-indigo-950 text-cyan-300 shadow-[0_0_28px_rgba(34,211,238,.3)]"><Icon size={32} /></div>
           <h2 className="text-gradient text-balance text-5xl font-bold uppercase leading-[.95] tracking-[-.03em] md:text-7xl xl:text-[6.5rem]">{title}</h2>
           {subtitle && <p className="lead-rule mt-8 max-w-3xl pl-5 text-xl font-medium leading-relaxed text-cyan-100/90 md:text-3xl">{subtitle}</p>}
         </div>
@@ -65,7 +65,7 @@ const ChapterSlide: React.FC<ChapterSlideProps> = ({ chapter, icon, title, subti
             <li
               key={name}
               aria-current={current ? 'step' : undefined}
-              className={`relative border px-4 py-4 ${current ? 'border-fuchsia-400/70 bg-gradient-to-br from-fuchsia-950/60 to-indigo-950/60 shadow-[0_0_34px_-6px_rgba(217,70,239,.55)]' : done ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-slate-700/70 bg-slate-950/50 opacity-60'}`}
+              className={`relative border px-4 py-4 ${current ? 'border-fuchsia-400/70 bg-linear-to-br from-fuchsia-950/60 to-indigo-950/60 shadow-[0_0_34px_-6px_rgba(217,70,239,.55)]' : done ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-slate-700/70 bg-slate-950/50 opacity-60'}`}
             >
               <div className="flex items-center justify-between">
                 <span className={`pixel-font ${current ? 'text-fuchsia-300' : done ? 'text-emerald-300' : 'text-slate-500'}`}>{String(index + 1).padStart(2, '0')}</span>

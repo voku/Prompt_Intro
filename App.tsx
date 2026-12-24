@@ -115,13 +115,13 @@ const App: React.FC = () => {
       <header className={`z-50 bg-[#070a19]/90 backdrop-blur-md transition-transform duration-300 border-b border-indigo-500/25 px-4 py-2.5 md:px-7 ${isPresenting ? 'absolute inset-x-0 top-0 shadow-2xl ' + (isChromeVisible ? 'translate-y-0' : '-translate-y-full') : 'relative'}`}>
         <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-cyan-400/40 bg-gradient-to-br from-indigo-950 to-fuchsia-950/60 text-cyan-300 shadow-[0_0_18px_rgba(34,211,238,.25)]"><BrainCircuit size={21} /></div>
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-cyan-400/40 bg-linear-to-br from-indigo-950 to-fuchsia-950/60 text-cyan-300 shadow-[0_0_18px_rgba(34,211,238,.25)]"><BrainCircuit size={21} /></div>
             <div className="hidden md:block"><div className="pixel-font text-fuchsia-400">PROMPT // AI QUEST</div><div className="display truncate text-sm font-bold tracking-[.14em] text-white">{deckTitle}</div></div>
           </div>
           <div className="flex items-center gap-2 md:gap-3">
-            <div className="hidden items-center gap-3 font-mono text-xs text-cyan-300 xl:flex"><span className="tracking-widest text-rose-400">♥♥♥</span><span className="text-slate-500">XP</span><div className="h-2.5 w-28 overflow-hidden border border-slate-600 bg-slate-950"><div className="h-full bg-gradient-to-r from-emerald-400 to-cyan-300 transition-all duration-500" style={{ width: `${progress}%` }} /></div></div>
+            <div className="hidden items-center gap-3 font-mono text-xs text-cyan-300 xl:flex"><span className="tracking-widest text-rose-400">♥♥♥</span><span className="text-slate-500">XP</span><div className="h-2.5 w-28 overflow-hidden border border-slate-600 bg-slate-950"><div className="h-full bg-linear-to-r from-emerald-400 to-cyan-300 transition-all duration-500" style={{ width: `${progress}%` }} /></div></div>
             <div className="hidden items-center gap-2 border-l border-indigo-500/25 pl-3 font-mono text-xs tabular-nums text-slate-400 sm:flex"><Clock size={14} />{formatTime(elapsedSeconds)}</div>
-            <span className="pixel-font hidden rounded-sm border border-amber-400/30 bg-amber-950/20 px-2 py-1 tabular-nums text-amber-300 sm:inline">{String(safeCurrentSlideIndex + 1).padStart(2, '0')}/{String(slides.length).padStart(2, '0')}</span>
+            <span className="pixel-font hidden rounded-xs border border-amber-400/30 bg-amber-950/20 px-2 py-1 tabular-nums text-amber-300 sm:inline">{String(safeCurrentSlideIndex + 1).padStart(2, '0')}/{String(slides.length).padStart(2, '0')}</span>
             <button type="button" onClick={() => setLang((v) => v === 'en' ? 'de' : 'en')} aria-label="Language" className="retro-button bg-slate-900/80 px-3 py-2 font-mono text-xs font-bold text-cyan-300">{lang === 'en' ? 'DE' : 'EN'}</button>
             <button type="button" onClick={() => setIsGridOpen((v) => !v)} className="retro-button bg-slate-900/80 p-2 text-fuchsia-300" title={overviewLabel} aria-label={overviewLabel}>{isGridOpen ? <X size={19} /> : <LayoutGrid size={19} />}</button>
             <button type="button" onClick={() => setIsPresenting(true)} className="retro-button bg-slate-900/80 p-2 text-amber-300" title={presentLabel} aria-label={presentLabel}><Presentation size={19} /></button>
@@ -135,14 +135,14 @@ const App: React.FC = () => {
         <div className={`flex min-h-0 w-full ${isPresenting ? "max-w-none" : "max-w-[1560px]"} justify-center transition-opacity duration-200 ${isGridOpen ? 'pointer-events-none opacity-0' : 'opacity-100'}`}>
           {currentSlide && <SlideLayout key={safeCurrentSlideIndex} data={currentSlide} isActive={!isGridOpen} revealStep={revealStep} lang={lang} />}
         </div>
-        {isGridOpen && <div className="absolute inset-0 z-40 overflow-y-auto bg-[#050816]/95 p-6 backdrop-blur-sm animate-fadeIn"><div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">{slides.map((slide, index) => { const Icon = resolveIcon(slide.icon); const title = segmentTitle(slide); return <button key={slide.id} type="button" onClick={() => { setCurrentSlideIndex(index); setRevealStep(0); setIsGridOpen(false); }} className={`retro-panel group relative flex min-h-44 flex-col items-start p-5 text-left transition ${safeCurrentSlideIndex === index ? 'bg-indigo-950 text-white' : 'bg-slate-950/90 text-slate-400 hover:bg-slate-900 hover:text-white'}`}><div className="mb-4 border border-indigo-700 bg-slate-900 p-2 text-cyan-300"><Icon size={22} /></div><span className="pixel-font mb-3 text-fuchsia-400">{slideLabel} {String(index + 1).padStart(2, '0')}</span><h3 className="font-bold leading-tight">{title}</h3>{safeCurrentSlideIndex === index && <span className="pixel-pulse absolute right-3 top-3 h-2 w-2 bg-emerald-400" />}</button>; })}</div></div>}
+        {isGridOpen && <div className="absolute inset-0 z-40 overflow-y-auto bg-[#050816]/95 p-6 backdrop-blur-xs animate-fadeIn"><div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">{slides.map((slide, index) => { const Icon = resolveIcon(slide.icon); const title = segmentTitle(slide); return <button key={slide.id} type="button" onClick={() => { setCurrentSlideIndex(index); setRevealStep(0); setIsGridOpen(false); }} className={`retro-panel group relative flex min-h-44 flex-col items-start p-5 text-left transition ${safeCurrentSlideIndex === index ? 'bg-indigo-950 text-white' : 'bg-slate-950/90 text-slate-400 hover:bg-slate-900 hover:text-white'}`}><div className="mb-4 border border-indigo-700 bg-slate-900 p-2 text-cyan-300"><Icon size={22} /></div><span className="pixel-font mb-3 text-fuchsia-400">{slideLabel} {String(index + 1).padStart(2, '0')}</span><h3 className="font-bold leading-tight">{title}</h3>{safeCurrentSlideIndex === index && <span className="pixel-pulse absolute right-3 top-3 h-2 w-2 bg-emerald-400" />}</button>; })}</div></div>}
       </main>
 
       <footer className={`z-50 bg-[#070a19]/90 backdrop-blur-md transition-transform duration-300 border-t border-indigo-500/25 px-3 py-3 md:px-7 ${isPresenting ? 'absolute inset-x-0 bottom-0 shadow-2xl ' + (isChromeVisible ? 'translate-y-0' : 'translate-y-full') : 'relative'}`}>
         <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-3 md:gap-6">
           <button type="button" onClick={prevSlide} disabled={safeCurrentSlideIndex === 0} className="retro-button flex items-center gap-2 bg-slate-900/80 px-4 py-2 font-mono text-xs font-bold text-slate-200 disabled:opacity-30"><ChevronLeft size={18} /><span className="hidden sm:inline">{prevLabel}</span></button>
-          <div className="flex min-w-0 flex-grow items-center gap-4" role="navigation" aria-label={progressLabel}>
-            <div className="flex h-6 flex-grow items-center gap-[3px]">
+          <div className="flex min-w-0 grow items-center gap-4" role="navigation" aria-label={progressLabel}>
+            <div className="flex h-6 grow items-center gap-[3px]">
               {slides.map((slide, index) => (
                 <button
                   key={slide.id}
@@ -153,17 +153,17 @@ const App: React.FC = () => {
                   aria-current={index === safeCurrentSlideIndex}
                   className={`group flex h-full flex-1 items-center ${slide.type === SlideType.CHAPTER ? "ml-2" : ""}`}
                 >
-                  <span className={`block w-full transition-all duration-300 ${index === safeCurrentSlideIndex ? 'h-3 bg-gradient-to-r from-fuchsia-400 to-cyan-300 shadow-[0_0_12px_rgba(217,70,239,.7)]' : index < safeCurrentSlideIndex ? 'h-1.5 bg-violet-500/80 group-hover:h-3' : 'h-1.5 bg-slate-700/80 group-hover:h-3 group-hover:bg-slate-500'}`} />
+                  <span className={`block w-full transition-all duration-300 ${index === safeCurrentSlideIndex ? 'h-3 bg-linear-to-r from-fuchsia-400 to-cyan-300 shadow-[0_0_12px_rgba(217,70,239,.7)]' : index < safeCurrentSlideIndex ? 'h-1.5 bg-violet-500/80 group-hover:h-3' : 'h-1.5 bg-slate-700/80 group-hover:h-3 group-hover:bg-slate-500'}`} />
                 </button>
               ))}
             </div>
             <span className="pixel-font hidden shrink-0 text-slate-500 lg:inline">{Math.round(progress)}%</span>
           </div>
-          <button type="button" onClick={nextSlide} disabled={safeCurrentSlideIndex === slides.length - 1 || slides.length === 0} className="retro-button flex items-center gap-2 border-fuchsia-400/60 bg-gradient-to-r from-fuchsia-700 to-violet-600 px-4 py-2 font-mono text-xs font-bold text-white disabled:opacity-30">{nextLabel}<ChevronRight size={18} /></button>
+          <button type="button" onClick={nextSlide} disabled={safeCurrentSlideIndex === slides.length - 1 || slides.length === 0} className="retro-button flex items-center gap-2 border-fuchsia-400/60 bg-linear-to-r from-fuchsia-700 to-violet-600 px-4 py-2 font-mono text-xs font-bold text-white disabled:opacity-30">{nextLabel}<ChevronRight size={18} /></button>
         </div>
       </footer>
-      {isPresenting && !isChromeVisible && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-[3px] bg-slate-900/60"><div className="h-full bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400 transition-all duration-500" style={{ width: `${progress}%` }} /></div>}
-      {showPresentHint && <div role="status" className="pointer-events-none absolute bottom-10 left-1/2 z-[70] -translate-x-1/2 animate-fadeIn border border-cyan-400/50 bg-[#070a19]/95 px-5 py-3 text-center font-mono text-sm text-cyan-100 shadow-[0_0_30px_rgba(34,211,238,.25)]">{lang === 'de' ? 'Präsentationsmodus · P oder Esc beendet ihn · Maus an den oberen/unteren Rand zeigt die Steuerung' : 'Presentation mode · P or Esc exits · move the mouse to the top/bottom edge for controls'}</div>}
+      {isPresenting && !isChromeVisible && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-[3px] bg-slate-900/60"><div className="h-full bg-linear-to-r from-fuchsia-500 via-violet-500 to-cyan-400 transition-all duration-500" style={{ width: `${progress}%` }} /></div>}
+      {showPresentHint && <div role="status" className="pointer-events-none absolute bottom-10 left-1/2 z-70 -translate-x-1/2 animate-fadeIn border border-cyan-400/50 bg-[#070a19]/95 px-5 py-3 text-center font-mono text-sm text-cyan-100 shadow-[0_0_30px_rgba(34,211,238,.25)]">{lang === 'de' ? 'Präsentationsmodus · P oder Esc beendet ihn · Maus an den oberen/unteren Rand zeigt die Steuerung' : 'Presentation mode · P or Esc exits · move the mouse to the top/bottom edge for controls'}</div>}
     </div>
   );
 };

@@ -90,7 +90,7 @@ const PromptComparison: React.FC<PromptComparisonProps> = ({ standard, optimized
             <FileClock size={20} className="text-amber-300" />
           </div>
           <div className="flex flex-wrap gap-2 px-5 pt-4">{labels.standardTags.map((value) => tag(value, 'amber'))}</div>
-          <pre className={`flex-grow whitespace-pre-wrap px-5 pb-5 pt-3 font-mono text-slate-300 ${standard.length < 160 ? 'text-xl leading-9' : 'text-base leading-7'}`}>{standard}</pre>
+          <pre className={`grow whitespace-pre-wrap px-5 pb-5 pt-3 font-mono text-slate-300 ${standard.length < 160 ? 'text-xl leading-9' : 'text-base leading-7'}`}>{standard}</pre>
         </div>
 
         <div className="flex items-center justify-center">
@@ -105,7 +105,7 @@ const PromptComparison: React.FC<PromptComparisonProps> = ({ standard, optimized
             <Sparkles size={20} className="text-cyan-300" />
           </div>
           <div className="flex flex-wrap gap-2 px-5 pt-4">{labels.optimizedTags.map((value) => tag(value, 'cyan'))}</div>
-          <pre className={`flex-grow whitespace-pre-wrap px-5 pb-5 pt-3 font-mono text-white ${optimized.length < 260 ? 'text-xl leading-9' : 'text-[17px] leading-8'}`}>{optimized}</pre>
+          <pre className={`grow whitespace-pre-wrap px-5 pb-5 pt-3 font-mono text-white ${optimized.length < 260 ? 'text-xl leading-9' : 'text-[17px] leading-8'}`}>{optimized}</pre>
           {result && renderResult(result)}
         </div>
       </div>

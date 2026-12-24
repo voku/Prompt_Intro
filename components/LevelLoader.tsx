@@ -29,7 +29,7 @@ const LevelLoader: React.FC<{ lang: 'de' | 'en' }> = ({ lang }) => {
         <span className="font-mono text-sm tabular-nums text-slate-300">{Math.min(pct, 100)}%</span>
       </div>
       <div className="mt-3 h-3 border border-slate-600 bg-slate-950 p-[2px]">
-        <div className={`h-full transition-colors ${done ? 'bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,.7)]' : 'bg-gradient-to-r from-fuchsia-500 to-cyan-300'}`} style={{ width: `${Math.min(pct, 100)}%` }} />
+        <div className={`h-full transition-colors ${done ? 'bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,.7)]' : 'bg-linear-to-r from-fuchsia-500 to-cyan-300'}`} style={{ width: `${Math.min(pct, 100)}%` }} />
       </div>
       <div className={`pixel-font mt-3 text-right text-cyan-300 transition-opacity duration-500 ${done ? 'pixel-pulse opacity-100' : 'opacity-0'}`}>{de ? 'Drück → zum Starten' : 'Press → to start'}</div>
     </div>
