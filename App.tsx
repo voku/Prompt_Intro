@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BrainCircuit, ChevronLeft, ChevronRight, Clock, Github, LayoutGrid, Maximize, Presentation, X } from 'lucide-react';
+import { BrainCircuit, ChevronLeft, ChevronRight, Clock, LayoutGrid, Maximize, Presentation, X } from 'lucide-react';
+import { Github } from './components/BrandIcons';
 import SlideLayout from './components/SlideLayout';
 import { SLIDES } from './constants';
 import { INTRO_SLIDES } from './introSlides';
